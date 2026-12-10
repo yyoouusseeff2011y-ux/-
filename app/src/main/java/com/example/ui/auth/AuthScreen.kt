@@ -100,6 +100,7 @@ import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 
 fun attemptAutoSignIn(
     context: Context,
@@ -184,16 +185,17 @@ fun signOutUser(
     onSignOutComplete: () -> Unit = {}
 ) {
     scope.launch {
+        Firebase.auth.signOut()
         withContext(NonCancellable) {
             try {
-                credentialManager.clearCredentialState(ClearCredentialStateRequest())
+                withTimeoutOrNull(2000) {
+                    credentialManager.clearCredentialState(ClearCredentialStateRequest())
+                }
             } catch (e: Exception) {
                 Log.w("Auth", "Failed to clear credential state: ${e.message}")
-            } finally {
-                Firebase.auth.signOut()
-                onSignOutComplete()
             }
         }
+        onSignOutComplete()
     }
 }
 
@@ -430,7 +432,7 @@ fun AuthScreen(
 
                     Spacer(Modifier.height(8.dp))
 
-                    // ===== NEW: Email / Password button =====
+                    // Email / Password button
                     Button(
                         onClick = {
                             val e = email.trim()
