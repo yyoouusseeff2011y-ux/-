@@ -430,6 +430,62 @@ fun AuthScreen(
 
                     Spacer(Modifier.height(8.dp))
 
+                    // ===== NEW: Email / Password button =====
+                    Button(
+                        onClick = {
+                            val e = email.trim()
+                            if (e.isBlank() || password.length < 6) {
+                                statusMessage = "Enter a valid email and a password (6+ characters)"
+                            } else {
+                                isLoading = true
+                                statusMessage = null
+                                scope.launch {
+                                    try {
+                                        if (selectedTab == 1) {
+                                            Firebase.auth.createUserWithEmailAndPassword(e, password).await()
+                                            val uploadedAvatar = pickedAvatarUri?.let { uri ->
+                                                storageHelper.uploadImageUri(
+                                                    uri,
+                                                    "avatars/${Firebase.auth.currentUser?.uid ?: "u"}",
+                                                    512
+                                                ).getOrNull()
+                                            }.orEmpty()
+                                            userRepo.ensureUserInitialized(
+                                                fullNameOverride = fullName,
+                                                usernameOverride = username,
+                                                avatarUrlOverride = uploadedAvatar,
+                                                emailOverride = e
+                                            )
+                                        } else {
+                                            Firebase.auth.signInWithEmailAndPassword(e, password).await()
+                                            userRepo.ensureUserInitialized()
+                                        }
+                                        isLoading = false
+                                        onAuthSuccess()
+                                    } catch (ex: Exception) {
+                                        isLoading = false
+                                        statusMessage = ex.localizedMessage
+                                    }
+                                }
+                            }
+                        },
+                        enabled = !isLoading,
+                        colors = ButtonDefaults.buttonColors(containerColor = BobiLatte, contentColor = BobiEspresso),
+                        shape = RoundedCornerShape(24.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(54.dp)
+                            .testTag("email_auth_button")
+                    ) {
+                        Text(
+                            if (selectedTab == 1) "Create account" else "Sign in",
+                            fontWeight = FontWeight.Bold,
+                            style = MaterialTheme.typography.titleMedium
+                        )
+                    }
+
+                    Spacer(Modifier.height(10.dp))
+
                     Button(
                         onClick = {
                             SoundEffects.play(BobiSoundType.CLICK)
