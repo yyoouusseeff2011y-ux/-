@@ -1,0 +1,6 @@
+{
+  "name": "Bobi",
+  "description": "Warm, bright social media app with feeds, stories, messaging, QR connect, WebRTC calls, live streaming, and Bluetooth app sharing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
