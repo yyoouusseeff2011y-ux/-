@@ -12,7 +12,12 @@
           "package_name": "com.aistant.bobi.kb7x2s9"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "552376572312-tiuftuu0fhsjrfv8r3iabh4anoae8qb4.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyBrsvfRJCYlsOwEQC2qi1zkYBBQw7MNHkc"
@@ -20,7 +25,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "552376572312-tiuftuu0fhsjrfv8r3iabh4anoae8qb4.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     },
@@ -31,7 +41,12 @@
           "package_name": "com.aistudio.bobi.k7m2x9"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "552376572312-tiuftuu0fhsjrfv8r3iabh4anoae8qb4.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyBrsvfRJCYlsOwEQC2qi1zkYBBQw7MNHkc"
@@ -39,7 +54,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "552376572312-tiuftuu0fhsjrfv8r3iabh4anoae8qb4.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }
